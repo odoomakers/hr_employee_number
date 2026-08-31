@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_view_employee_tree_hr_employee_number" model="ir.ui.view">
+        <field name="name">hr.employee.list.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <field name='name' position="before">
+                <field name='number'/>
+            </field>
+        </field>
+    </record>
+    <record id="view_employee_form_hr_employee_number" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+        <xpath expr="//h1" position="after">
+            <field name='has_number' invisible='1'/>                                                                                                                                                                                
+            <field name='number' invisible="not has_number"/>
+        </xpath>
+            
+        </field>
+    </record>
+
+    <record id="hr_kanban_view_employees_hr_employee_number" model="ir.ui.view">
+        <field name="name">hr.employee.view.kanban.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+        <field name="arch" type="xml">
+            <field name='name' position='after'>
+                <div> 
+                    <field name='number' invisible='not has_number'/>
+                </div>
+            </field>
+            
+        </field>
+    </record>
+
+</odoo>
